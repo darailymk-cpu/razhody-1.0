@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <title>Мои расходы</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <a class="brand" href="./" aria-label="Мои расходы — главная"><span class="brand-icon" aria-hidden="true">↗</span>расходы<span class="brand-dot">.</span></a>
+        <span class="header-note">Меньше суеты. Больше ясности.</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div><p class="eyebrow">ЛИЧНЫЕ ФИНАНСЫ</p><h1>Всё под контролем<span>.</span></h1><p class="subtitle">Записывайте повседневные траты и замечайте главное.</p></div>
+          <div class="month-badge" id="current-month"></div>
+        </section>
+
+        <section class="summary" aria-labelledby="summary-heading">
+          <div><p id="summary-heading">Расходы за текущий месяц</p><div class="total" id="monthly-total" aria-live="polite">0 ₽</div><p class="summary-caption" id="monthly-count">Пока без трат — хорошее начало</p></div>
+          <div class="summary-art" aria-hidden="true"><span class="art-circle"></span><span class="art-line line-one"></span><span class="art-line line-two"></span><span class="art-line line-three"></span><span class="art-arrow">↗</span></div>
+        </section>
+
+        <section class="card form-card" aria-labelledby="form-heading">
+          <div class="section-heading"><span class="section-icon" aria-hidden="true">＋</span><h2 id="form-heading">Новая трата</h2></div>
+          <form id="expense-form">
+            <div class="form-grid">
+              <div class="field"><label for="amount">Сумма <span class="required">*</span></label><div class="amount-input"><input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0,00" maxlength="16" required autocomplete="off" aria-describedby="form-error" /><span>₽</span></div></div>
+              <div class="field"><label for="category">Категория <span class="required">*</span></label><select id="category" name="category" required><option value="Еда">Еда</option><option value="Транспорт">Транспорт</option><option value="Дом">Дом</option><option value="Другое">Другое</option></select></div>
+              <div class="field"><label for="date">Дата <span class="required">*</span></label><input id="date" name="date" type="date" required /></div>
+              <div class="field comment-field"><label for="comment">Комментарий <span class="optional">необязательно</span></label><input id="comment" name="comment" type="text" maxlength="200" placeholder="Например, кофе по дороге на работу" /></div>
+            </div>
+            <div class="form-footer"><p class="privacy-note"><span aria-hidden="true">◈</span> Данные сохраняются в этом браузере</p><button type="submit"><span aria-hidden="true">＋</span> Добавить трату</button></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+        </section>
+
+        <section class="expenses-section" aria-labelledby="list-heading">
+          <div class="list-heading"><div><h2 id="list-heading">История трат <span id="expense-count">0</span></h2><p>Все расходы в одном месте</p></div><span class="sort-label"><span aria-hidden="true">↓</span> Сначала новые</span></div>
+          <div class="card expense-list" id="expense-list"></div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+      <footer>Небольшая привычка — большая ясность.</footer>
+    </div>
+  </body>
+</html>
