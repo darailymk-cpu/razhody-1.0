@@ -18,6 +18,7 @@
   let expenses = [];
   let budgets = {};
   let renderedBudgetMonth = '';
+  const budgetStatistics = new Map();
 
   function parseTenge(value) {
     const raw = value.trim();
@@ -86,6 +87,7 @@
     renderedBudgetMonth = month;
     const list = document.getElementById('budget-limits');
     list.replaceChildren();
+    budgetStatistics.clear();
     document.getElementById('budget-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(new Date(`${month}-01T12:00:00`));
     Object.keys(categories).forEach((name, index) => {
       const limitForm = element('form', 'limit-form');
@@ -93,6 +95,14 @@
       const heading = element('h3', '', name);
       const current = element('p', 'limit-current');
       current.setAttribute('aria-live', 'polite');
+      const statistics = element('div', 'limit-statistics');
+      statistics.setAttribute('aria-live', 'polite');
+      const spent = element('p');
+      const remaining = element('p');
+      const warning = element('p', 'limit-warning');
+      warning.hidden = true;
+      statistics.append(spent, remaining, warning);
+      budgetStatistics.set(name, { spent, remaining, warning });
       const label = element('label', '', 'Лимит, ₸');
       const input = element('input');
       input.id = `limit-${index}`;
@@ -153,6 +163,7 @@
         }
         budgetError.hidden = true;
         updateLimit();
+        render();
         if (removing) input.focus();
       }
 
@@ -162,7 +173,7 @@
       });
       remove.addEventListener('click', () => persistLimit(true));
       actions.append(save, remove);
-      limitForm.append(heading, current, label, input, actions, message);
+      limitForm.append(heading, current, statistics, label, input, actions, message);
       updateLimit();
       list.append(limitForm);
     });
@@ -177,6 +188,18 @@
     document.getElementById('monthly-total').textContent = money.format(monthly.reduce((sum, item) => sum + item.cents, 0) / 100);
     const categoryTotals = Object.fromEntries(Object.keys(categories).map(name => [name, 0]));
     for (const item of monthly) categoryTotals[item.category] += item.cents;
+    for (const [name, nodes] of budgetStatistics) {
+      const spent = categoryTotals[name];
+      const limit = budgets[month]?.[name];
+      const remaining = limit === undefined ? null : limit * 100 - spent;
+      // Match the displayed whole-tenge rounding, including negative half-tenge values.
+      const displayedRemaining = remaining === null ? null : Math.sign(remaining) * Math.round(Math.abs(remaining) / 100);
+      nodes.spent.textContent = `Потрачено: ${money.format(spent / 100)}`;
+      nodes.remaining.textContent = `Осталось: ${displayedRemaining === null ? '—' : money.format(displayedRemaining || 0)}`;
+      const overspent = displayedRemaining !== null && displayedRemaining < 0;
+      nodes.warning.hidden = !overspent;
+      nodes.warning.textContent = overspent ? `Перерасход: ${money.format(-displayedRemaining)}` : '';
+    }
     const breakdown = document.getElementById('category-totals');
     breakdown.replaceChildren();
     for (const [name, cents] of Object.entries(categoryTotals)) {
