@@ -22,16 +22,23 @@
         </section>
 
         <section class="summary" aria-labelledby="summary-heading">
-          <div><p id="summary-heading">Расходы за текущий месяц</p><div class="total" id="monthly-total" aria-live="polite">0 ₽</div><p class="summary-caption" id="monthly-count">Пока без трат — хорошее начало</p></div>
+          <div><p id="summary-heading">Расходы за текущий месяц</p><div class="total" id="monthly-total" aria-live="polite">0 ₸</div><p class="summary-caption" id="monthly-count">Пока без трат — хорошее начало</p></div>
           <div class="summary-art" aria-hidden="true"><span class="art-circle"></span><span class="art-line line-one"></span><span class="art-line line-two"></span><span class="art-line line-three"></span><span class="art-arrow">↗</span></div>
           <dl class="category-totals" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
         </section>
 
+        <section class="card form-card" aria-labelledby="budget-heading">
+          <div class="section-heading"><h2 id="budget-heading">Лимиты на месяц</h2></div>
+          <p class="budget-month" id="budget-month"></p>
+          <p class="form-error" id="budget-error" role="alert" hidden></p>
+          <div class="budget-limits" id="budget-limits"></div>
+        </section>
+
         <section class="card form-card" aria-labelledby="form-heading">
           <div class="section-heading"><span class="section-icon" aria-hidden="true">＋</span><h2 id="form-heading">Новая трата</h2></div>
-          <form id="expense-form">
+          <form id="expense-form" novalidate>
             <div class="form-grid">
-              <div class="field"><label for="amount">Сумма <span class="required">*</span></label><div class="amount-input"><input id="amount" name="amount" type="text" inputmode="decimal" placeholder="0,00" maxlength="16" required autocomplete="off" aria-describedby="form-error" /><span>₽</span></div></div>
+              <div class="field"><label for="amount">Сумма <span class="required">*</span></label><div class="amount-input"><input id="amount" name="amount" type="text" inputmode="numeric" placeholder="0" maxlength="16" required autocomplete="off" aria-describedby="form-error" /><span>₸</span></div></div>
               <div class="field"><label for="category">Категория <span class="required">*</span></label><select id="category" name="category" required><option value="Еда">Еда</option><option value="Транспорт">Транспорт</option><option value="Дом">Дом</option><option value="Другое">Другое</option></select></div>
               <div class="field"><label for="date">Дата <span class="required">*</span></label><input id="date" name="date" type="date" required /></div>
               <div class="field comment-field"><label for="comment">Комментарий <span class="optional">необязательно</span></label><input id="comment" name="comment" type="text" maxlength="200" placeholder="Например, кофе по дороге на работу" /></div>

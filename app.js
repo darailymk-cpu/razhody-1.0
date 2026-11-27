@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'rashody.expenses.v1';
+  const BUDGET_KEY = 'rashody.budgets.v1';
   const categories = {
     'Еда': { icon: '♧', className: 'food' },
     'Транспорт': { icon: '↗', className: 'transport' },
@@ -12,8 +13,30 @@
   const amountInput = document.getElementById('amount');
   const dateInput = document.getElementById('date');
   const error = document.getElementById('form-error');
-  const money = new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 2 });
+  const wholeNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  const money = { format: value => `${wholeNumber.format(value)} ₸` };
   let expenses = [];
+  let budgets = {};
+  let renderedBudgetMonth = '';
+
+  function parseTenge(value) {
+    const raw = value.trim();
+    if (!/^(?:\d+|\d{1,3}(?:[ \u00a0\u202f]\d{3})+)$/.test(raw)) return null;
+    const amount = Number(raw.replace(/[ \u00a0\u202f]/g, ''));
+    return Number.isSafeInteger(amount) && amount <= 999999999 ? amount : null;
+  }
+
+  function readBudgets() {
+    const saved = JSON.parse(localStorage.getItem(BUDGET_KEY) || '{}');
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved) ||
+      !Object.entries(saved).every(([month, limits]) => validDate(`${month}-01`) &&
+        limits && typeof limits === 'object' && !Array.isArray(limits) &&
+        Object.entries(limits).every(([name, limit]) => Object.hasOwn(categories, name) &&
+          Number.isSafeInteger(limit) && limit >= 0 && limit <= 999999999))) {
+      throw new Error('Invalid saved budgets');
+    }
+    return saved;
+  }
 
   function localDate(date = new Date()) {
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -50,9 +73,105 @@
     return node;
   }
 
+  const budgetError = document.getElementById('budget-error');
+  try {
+    budgets = readBudgets();
+  } catch {
+    budgetError.textContent = 'Не удалось прочитать лимиты. Проверьте доступ к хранилищу браузера.';
+    budgetError.hidden = false;
+  }
+
+  function renderLimits(month) {
+    if (month === renderedBudgetMonth) return;
+    renderedBudgetMonth = month;
+    const list = document.getElementById('budget-limits');
+    list.replaceChildren();
+    document.getElementById('budget-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(new Date(`${month}-01T12:00:00`));
+    Object.keys(categories).forEach((name, index) => {
+      const limitForm = element('form', 'limit-form');
+      limitForm.noValidate = true;
+      const heading = element('h3', '', name);
+      const current = element('p', 'limit-current');
+      current.setAttribute('aria-live', 'polite');
+      const label = element('label', '', 'Лимит, ₸');
+      const input = element('input');
+      input.id = `limit-${index}`;
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.autocomplete = 'off';
+      input.placeholder = 'Например, 15 000';
+      label.htmlFor = input.id;
+      const actions = element('div', 'limit-actions');
+      const save = element('button', '', 'Сохранить');
+      save.type = 'submit';
+      save.setAttribute('aria-label', `Сохранить лимит: ${name}`);
+      const remove = element('button', 'secondary-button', 'Убрать лимит');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', `Убрать лимит: ${name}`);
+      const message = element('p', 'form-error');
+      message.id = `limit-error-${index}`;
+      message.setAttribute('role', 'alert');
+      message.hidden = true;
+      input.setAttribute('aria-describedby', message.id);
+
+      function updateLimit() {
+        const value = budgets[month]?.[name];
+        current.textContent = value === undefined ? 'Лимит не задан' : `Лимит: ${money.format(value)}`;
+        input.value = value === undefined ? '' : wholeNumber.format(value);
+        remove.disabled = value === undefined;
+      }
+
+      function persistLimit(removing = false) {
+        message.hidden = true;
+        input.removeAttribute('aria-invalid');
+        if (localDate().slice(0, 7) !== month) {
+          render();
+          budgetError.textContent = 'Начался новый месяц. Задайте лимит для него.';
+          budgetError.hidden = false;
+          return;
+        }
+        const amount = removing ? null : parseTenge(input.value);
+        if (!removing && amount === null) {
+          message.textContent = 'Введите целое число от 0 до 999 999 999 ₸.';
+          message.hidden = false;
+          input.setAttribute('aria-invalid', 'true');
+          input.focus();
+          return;
+        }
+        try {
+          const next = readBudgets();
+          const limits = { ...next[month] };
+          if (removing) delete limits[name];
+          else limits[name] = amount;
+          next[month] = limits;
+          localStorage.setItem(BUDGET_KEY, JSON.stringify(next));
+          budgets = next;
+        } catch {
+          message.textContent = 'Не удалось сохранить лимит. Проверьте хранилище браузера. Прежний лимит не изменён.';
+          message.hidden = false;
+          return;
+        }
+        budgetError.hidden = true;
+        updateLimit();
+        if (removing) input.focus();
+      }
+
+      limitForm.addEventListener('submit', event => {
+        event.preventDefault();
+        persistLimit();
+      });
+      remove.addEventListener('click', () => persistLimit(true));
+      actions.append(save, remove);
+      limitForm.append(heading, current, label, input, actions, message);
+      updateLimit();
+      list.append(limitForm);
+    });
+  }
+
   function render() {
     const now = new Date();
     const month = localDate(now).slice(0, 7);
+    renderLimits(month);
     const monthly = expenses.filter(item => item.date.startsWith(month));
     document.getElementById('current-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
     document.getElementById('monthly-total').textContent = money.format(monthly.reduce((sum, item) => sum + item.cents, 0) / 100);
@@ -105,20 +224,14 @@
     event.preventDefault();
     error.hidden = true;
     amountInput.removeAttribute('aria-invalid');
-    const rawAmount = amountInput.value.trim().replace(',', '.');
-    if (!/^\d+(?:\.\d{1,2})?$/.test(rawAmount)) {
-      showError('Введите сумму числом, не более двух знаков после запятой.');
+    const amount = parseTenge(amountInput.value);
+    if (amount === null || amount === 0) {
+      showError('Введите целую сумму от 1 до 999 999 999 ₸.');
       amountInput.setAttribute('aria-invalid', 'true');
       amountInput.focus();
       return;
     }
-    const cents = Math.round(Number(rawAmount) * 100);
-    if (!Number.isSafeInteger(cents) || cents <= 0 || cents > 99999999999) {
-      showError('Сумма должна быть от 0,01 до 999 999 999,99 ₽.');
-      amountInput.setAttribute('aria-invalid', 'true');
-      amountInput.focus();
-      return;
-    }
+    const cents = amount * 100;
     if (!validDate(dateInput.value)) {
       showError('Укажите корректную дату.');
       dateInput.focus();
@@ -142,7 +255,7 @@
   });
 
   window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEY) window.location.reload();
+    if (event.key === STORAGE_KEY || event.key === BUDGET_KEY || event.key === null) window.location.reload();
   });
   window.addEventListener('focus', render);
   render();
