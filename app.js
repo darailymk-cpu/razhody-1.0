@@ -56,6 +56,15 @@
     const monthly = expenses.filter(item => item.date.startsWith(month));
     document.getElementById('current-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
     document.getElementById('monthly-total').textContent = money.format(monthly.reduce((sum, item) => sum + item.cents, 0) / 100);
+    const categoryTotals = Object.fromEntries(Object.keys(categories).map(name => [name, 0]));
+    for (const item of monthly) categoryTotals[item.category] += item.cents;
+    const breakdown = document.getElementById('category-totals');
+    breakdown.replaceChildren();
+    for (const [name, cents] of Object.entries(categoryTotals)) {
+      const group = element('div', 'category-total');
+      group.append(element('dt', '', name), element('dd', '', money.format(cents / 100)));
+      breakdown.append(group);
+    }
     const count = monthly.length;
     const plural = new Intl.PluralRules('ru').select(count);
     const word = { one: 'трата', few: 'траты', many: 'трат', other: 'траты' }[plural];
