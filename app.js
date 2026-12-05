@@ -180,6 +180,15 @@
     });
   }
 
+  function renderCategoryTotals(list, totals) {
+    const groups = totals.map(([name, cents]) => {
+      const group = element('div', 'category-total');
+      group.append(element('dt', '', name), element('dd', '', money.format(cents / 100)));
+      return group;
+    });
+    list.replaceChildren(...groups);
+  }
+
   function render() {
     const now = new Date();
     const month = localDate(now).slice(0, 7);
@@ -203,13 +212,15 @@
       nodes.warning.hidden = !overspent;
       nodes.warning.textContent = overspent ? `Перерасход: ${money.format(-displayedRemaining)}` : '';
     }
-    const breakdown = document.getElementById('category-totals');
-    breakdown.replaceChildren();
-    for (const [name, cents] of Object.entries(categoryTotals)) {
-      const group = element('div', 'category-total');
-      group.append(element('dt', '', name), element('dd', '', money.format(cents / 100)));
-      breakdown.append(group);
-    }
+    const totals = Object.entries(categoryTotals);
+    const topCategories = totals.filter(([, cents]) => cents > 0)
+      .sort(([, first], [, second]) => second - first)
+      .slice(0, 3);
+    const topCategoriesList = document.getElementById('top-categories-list');
+    topCategoriesList.hidden = topCategories.length === 0;
+    document.getElementById('top-categories-empty').hidden = topCategories.length > 0;
+    renderCategoryTotals(topCategoriesList, topCategories);
+    renderCategoryTotals(document.getElementById('category-totals'), totals);
     const count = monthly.length;
     const plural = new Intl.PluralRules('ru').select(count);
     const word = { one: 'трата', few: 'траты', many: 'трат', other: 'траты' }[plural];
