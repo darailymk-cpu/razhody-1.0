@@ -31,6 +31,19 @@
               <dl class="top-categories-list" id="top-categories-list" hidden></dl>
             </div>
           </section>
+          <section class="month-comparison" aria-labelledby="month-comparison-heading">
+            <h3 id="month-comparison-heading">Сравнение с прошлым месяцем</h3>
+            <div aria-live="polite">
+              <dl class="previous-month-total">
+                <div class="category-total">
+                  <dt id="previous-month"></dt>
+                  <dd id="previous-month-total">0 ₸</dd>
+                </div>
+              </dl>
+              <p id="previous-month-empty" hidden>В прошлом месяце трат нет</p>
+              <p class="month-difference" id="month-difference"></p>
+            </div>
+          </section>
           <dl class="category-totals" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
         </section>
 

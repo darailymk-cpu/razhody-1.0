@@ -189,15 +189,33 @@
     list.replaceChildren(...groups);
   }
 
+  function renderMonthComparison(now, monthlyCents) {
+    const previousDate = new Date(now);
+    previousDate.setMonth(previousDate.getMonth() - 1, 1);
+    const previousMonth = localDate(previousDate).slice(0, 7);
+    const previousCents = expenses.reduce((sum, item) =>
+      item.date.startsWith(previousMonth) ? sum + item.cents : sum, 0);
+    const difference = monthlyCents - previousCents;
+    const roundedDifference = Math.round(Math.abs(difference) / 100);
+
+    document.getElementById('previous-month').textContent = monthLabel.format(previousDate);
+    document.getElementById('previous-month-total').textContent = money.format(previousCents / 100);
+    document.getElementById('previous-month-empty').hidden = previousCents > 0;
+    document.getElementById('month-difference').textContent = roundedDifference === 0
+      ? 'Столько же'
+      : `На ${money.format(roundedDifference)} ${difference > 0 ? 'больше' : 'меньше'}`;
+  }
+
   function render() {
     const now = new Date();
     const month = localDate(now).slice(0, 7);
     renderLimits(month);
     const monthly = expenses.filter(item => item.date.startsWith(month));
+    const monthlyCents = monthly.reduce((sum, item) => sum + item.cents, 0);
     const reportMonth = monthLabel.format(now);
     document.getElementById('current-month').textContent = reportMonth;
     document.getElementById('summary-heading').textContent = `Отчёт за ${reportMonth}`;
-    document.getElementById('monthly-total').textContent = money.format(monthly.reduce((sum, item) => sum + item.cents, 0) / 100);
+    document.getElementById('monthly-total').textContent = money.format(monthlyCents / 100);
     const categoryTotals = Object.fromEntries(Object.keys(categories).map(name => [name, 0]));
     for (const item of monthly) categoryTotals[item.category] += item.cents;
     for (const [name, nodes] of budgetStatistics) {
@@ -220,6 +238,7 @@
     topCategoriesList.hidden = topCategories.length === 0;
     document.getElementById('top-categories-empty').hidden = topCategories.length > 0;
     renderCategoryTotals(topCategoriesList, topCategories);
+    renderMonthComparison(now, monthlyCents);
     renderCategoryTotals(document.getElementById('category-totals'), totals);
     const count = monthly.length;
     const plural = new Intl.PluralRules('ru').select(count);
