@@ -14,6 +14,7 @@
   const dateInput = document.getElementById('date');
   const error = document.getElementById('form-error');
   const wholeNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
+  const monthLabel = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
   const money = { format: value => `${wholeNumber.format(value)} ₸` };
   let expenses = [];
   let budgets = {};
@@ -88,7 +89,7 @@
     const list = document.getElementById('budget-limits');
     list.replaceChildren();
     budgetStatistics.clear();
-    document.getElementById('budget-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(new Date(`${month}-01T12:00:00`));
+    document.getElementById('budget-month').textContent = monthLabel.format(new Date(`${month}-01T12:00:00`));
     Object.keys(categories).forEach((name, index) => {
       const limitForm = element('form', 'limit-form');
       limitForm.noValidate = true;
@@ -184,7 +185,9 @@
     const month = localDate(now).slice(0, 7);
     renderLimits(month);
     const monthly = expenses.filter(item => item.date.startsWith(month));
-    document.getElementById('current-month').textContent = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' }).format(now);
+    const reportMonth = monthLabel.format(now);
+    document.getElementById('current-month').textContent = reportMonth;
+    document.getElementById('summary-heading').textContent = `Отчёт за ${reportMonth}`;
     document.getElementById('monthly-total').textContent = money.format(monthly.reduce((sum, item) => sum + item.cents, 0) / 100);
     const categoryTotals = Object.fromEntries(Object.keys(categories).map(name => [name, 0]));
     for (const item of monthly) categoryTotals[item.category] += item.cents;
