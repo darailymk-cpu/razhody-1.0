@@ -10,6 +10,23 @@
 .previous-month-total{margin:0}
 .summary .month-comparison p{margin-top:6px;overflow-wrap:anywhere}
 .month-difference{font-weight:700}
+.report-copy{flex:0 0 100%;min-width:0;margin-top:20px}
+.report-copy button{max-width:100%}
+.report-copy p:not(:empty),.report-copy .field{margin-top:10px}
+.report-copy textarea{
+  display:block;
+  width:100%;
+  min-height:44px;
+  padding:10px 12px;
+  border:1px solid #cbd9b4;
+  border-radius:8px;
+  background:#fcfdfb;
+  color:#34483c;
+  font:inherit;
+  line-height:1.5;
+  resize:vertical;
+  overflow-wrap:anywhere;
+}
 .budget-month{margin:-10px 0 20px;font-size:13px;color:#536547}
 .budget-limits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .limit-form{min-width:0;border:1px solid #e5e8df;border-radius:12px;padding:16px}

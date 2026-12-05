@@ -16,6 +16,10 @@
   const wholeNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   const monthLabel = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
   const money = { format: value => `${wholeNumber.format(value)} ₸` };
+  const copyStatus = document.getElementById('copy-report-status');
+  const manualCopy = document.getElementById('manual-report-copy');
+  const reportText = document.getElementById('report-text');
+  let copyingReport = false;
   let expenses = [];
   let budgets = {};
   let renderedBudgetMonth = '';
@@ -204,6 +208,38 @@
     document.getElementById('month-difference').textContent = roundedDifference === 0
       ? 'Столько же'
       : `На ${money.format(roundedDifference)} ${difference > 0 ? 'больше' : 'меньше'}`;
+    return previousDate;
+  }
+
+  function formatReportMonth(date) {
+    return monthLabel.formatToParts(date)
+      .filter(part => part.type === 'month' || part.type === 'year')
+      .map(part => part.value)
+      .join(' ');
+  }
+
+  function updateReportText(now, previousDate, topCategories) {
+    const previousMonth = formatReportMonth(previousDate);
+    const previousMonthTitle = previousMonth[0].toUpperCase() + previousMonth.slice(1);
+    const lines = [
+      `Расходы за ${formatReportMonth(now)}`,
+      `Итого: ${document.getElementById('monthly-total').textContent}`,
+      document.getElementById('top-categories-heading').textContent,
+      ...topCategories.map(([name, cents]) => `${name}: ${money.format(cents / 100)}`),
+    ];
+    if (!topCategories.length) {
+      lines.push(document.getElementById('top-categories-empty').textContent);
+    }
+    lines.push(`${previousMonthTitle}: ${document.getElementById('previous-month-total').textContent}`);
+    const previousMonthEmpty = document.getElementById('previous-month-empty');
+    if (!previousMonthEmpty.hidden) lines.push(previousMonthEmpty.textContent);
+    lines.push(document.getElementById('month-difference').textContent);
+
+    const text = lines.join('\n');
+    if (reportText.value !== text) {
+      reportText.value = text;
+      if (manualCopy.hidden) copyStatus.textContent = '';
+    }
   }
 
   function render() {
@@ -238,7 +274,8 @@
     topCategoriesList.hidden = topCategories.length === 0;
     document.getElementById('top-categories-empty').hidden = topCategories.length > 0;
     renderCategoryTotals(topCategoriesList, topCategories);
-    renderMonthComparison(now, monthlyCents);
+    const previousDate = renderMonthComparison(now, monthlyCents);
+    updateReportText(now, previousDate, topCategories);
     renderCategoryTotals(document.getElementById('category-totals'), totals);
     const count = monthly.length;
     const plural = new Intl.PluralRules('ru').select(count);
@@ -274,6 +311,24 @@
     }
     list.append(fragment);
   }
+
+  document.getElementById('copy-report').addEventListener('click', async () => {
+    if (copyingReport) return;
+    copyingReport = true;
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(reportText.value);
+      manualCopy.hidden = true;
+      copyStatus.textContent = 'Отчёт скопирован';
+    } catch {
+      copyStatus.textContent = 'Выделите и скопируйте текст вручную.';
+      manualCopy.hidden = false;
+      reportText.focus();
+      reportText.select();
+    } finally {
+      copyingReport = false;
+    }
+  });
 
   dateInput.value = localDate();
   form.addEventListener('submit', event => {

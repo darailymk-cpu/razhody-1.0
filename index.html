@@ -45,6 +45,14 @@
             </div>
           </section>
           <dl class="category-totals" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
+          <div class="report-copy">
+            <button type="button" id="copy-report">Скопировать отчёт</button>
+            <p id="copy-report-status" role="status"></p>
+            <div class="field" id="manual-report-copy" hidden>
+              <label for="report-text">Текст отчёта</label>
+              <textarea id="report-text" rows="9" readonly></textarea>
+            </div>
+          </div>
         </section>
 
         <section class="card form-card" aria-labelledby="budget-heading">
