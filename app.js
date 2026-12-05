@@ -2,6 +2,7 @@
   'use strict';
 
   const STORAGE_KEY = 'rashody.expenses.v1';
+  const EXPENSE_KEY_PREFIX = 'rashody.expense.v1.';
   const BUDGET_KEY = 'rashody.budgets.v1';
   const categories = {
     'Еда': { icon: '♧', className: 'food' },
@@ -13,6 +14,7 @@
   const amountInput = document.getElementById('amount');
   const dateInput = document.getElementById('date');
   const error = document.getElementById('form-error');
+  const expenseStatus = document.getElementById('status');
   const wholeNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
   const monthLabel = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric' });
   const money = { format: value => `${wholeNumber.format(value)} ₸` };
@@ -63,7 +65,13 @@
 
   function readExpenses() {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-    if (!Array.isArray(saved) || !saved.every(item => item &&
+    if (!Array.isArray(saved)) throw new Error('Invalid saved expenses');
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(EXPENSE_KEY_PREFIX)) continue;
+      const value = localStorage.getItem(key);
+      if (value !== null) saved.push(JSON.parse(value));
+    }
+    if (!saved.every(item => item &&
       Number.isSafeInteger(item.cents) && item.cents > 0 && item.cents <= 99999999999 &&
       Object.hasOwn(categories, item.category) && validDate(item.date) &&
       typeof item.comment === 'string' && item.comment.length <= 200 && Number.isFinite(item.createdAt))) {
@@ -339,6 +347,7 @@
   dateInput.value = localDate();
   form.addEventListener('submit', event => {
     event.preventDefault();
+    expenseStatus.textContent = '';
     let savedExpenses;
     try {
       savedExpenses = readExpenses();
@@ -363,23 +372,37 @@
     }
     const category = form.elements.category.value;
     if (!Object.hasOwn(categories, category)) return;
-    const next = [...savedExpenses, { cents, category, date: dateInput.value, comment: form.elements.comment.value.trim(), createdAt: Date.now() }];
+    const expense = { cents, category, date: dateInput.value, comment: form.elements.comment.value.trim(), createdAt: Date.now() };
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      // Give each write its own key so another tab cannot overwrite the history.
+      const id = crypto.getRandomValues(new Uint32Array(4)).join('-');
+      localStorage.setItem(`${EXPENSE_KEY_PREFIX}${id}`, JSON.stringify(expense));
     } catch {
       showError('Не удалось сохранить трату. Проверьте, разрешено ли хранение данных и есть ли свободное место в браузере.');
       return;
     }
-    expenses = next;
+    expenses = [...savedExpenses, expense];
     form.reset();
     dateInput.value = localDate();
     render();
-    document.getElementById('status').textContent = 'Трата добавлена';
+    expenseStatus.textContent = 'Трата добавлена';
     amountInput.focus();
   });
 
   window.addEventListener('storage', event => {
-    if (event.key === STORAGE_KEY || event.key === BUDGET_KEY || event.key === null) window.location.reload();
+    if (event.key === BUDGET_KEY || event.key === null) {
+      window.location.reload();
+      return;
+    }
+    if (event.key !== STORAGE_KEY && !event.key.startsWith(EXPENSE_KEY_PREFIX)) return;
+    try {
+      expenses = readExpenses();
+    } catch {
+      showError(expenseReadError);
+      return;
+    }
+    if (error.textContent === expenseReadError) error.hidden = true;
+    render();
   });
   window.addEventListener('focus', render);
   render();
