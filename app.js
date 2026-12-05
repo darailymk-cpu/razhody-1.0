@@ -59,17 +59,23 @@
     error.hidden = false;
   }
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+  const expenseReadError = 'Не удалось прочитать сохранённые траты. Обновите страницу или проверьте доступ к хранилищу браузера.';
+
+  function readExpenses() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
     if (!Array.isArray(saved) || !saved.every(item => item &&
       Number.isSafeInteger(item.cents) && item.cents > 0 && item.cents <= 99999999999 &&
       Object.hasOwn(categories, item.category) && validDate(item.date) &&
       typeof item.comment === 'string' && item.comment.length <= 200 && Number.isFinite(item.createdAt))) {
       throw new Error('Invalid saved expenses');
     }
-    expenses = saved;
+    return saved;
+  }
+
+  try {
+    expenses = readExpenses();
   } catch {
-    showError('Не удалось прочитать сохранённые траты. Обновите страницу или проверьте доступ к хранилищу браузера.');
+    showError(expenseReadError);
   }
 
   function element(tag, className, text) {
@@ -333,6 +339,13 @@
   dateInput.value = localDate();
   form.addEventListener('submit', event => {
     event.preventDefault();
+    let savedExpenses;
+    try {
+      savedExpenses = readExpenses();
+    } catch {
+      showError(expenseReadError);
+      return;
+    }
     error.hidden = true;
     amountInput.removeAttribute('aria-invalid');
     const amount = parseTenge(amountInput.value);
@@ -350,7 +363,7 @@
     }
     const category = form.elements.category.value;
     if (!Object.hasOwn(categories, category)) return;
-    const next = [...expenses, { cents, category, date: dateInput.value, comment: form.elements.comment.value.trim(), createdAt: Date.now() }];
+    const next = [...savedExpenses, { cents, category, date: dateInput.value, comment: form.elements.comment.value.trim(), createdAt: Date.now() }];
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
