@@ -94,10 +94,11 @@
   }
 
   const budgetError = document.getElementById('budget-error');
+  const budgetReadError = 'Не удалось прочитать лимиты. Проверьте доступ к хранилищу браузера.';
   try {
     budgets = readBudgets();
   } catch {
-    budgetError.textContent = 'Не удалось прочитать лимиты. Проверьте доступ к хранилищу браузера.';
+    budgetError.textContent = budgetReadError;
     budgetError.hidden = false;
   }
 
@@ -121,7 +122,7 @@
       const warning = element('p', 'm-0 mb-2 font-bold text-error');
       warning.hidden = true;
       statistics.append(spent, remaining, warning);
-      budgetStatistics.set(name, { spent, remaining, warning });
+      budgetStatistics.set(name, { spent, remaining, warning, updateLimit });
       const label = element('label', 'mb-2 block text-label text-on-surface-variant', 'Лимит, ₸');
       const input = element('input', 'h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary');
       input.id = `limit-${index}`;
@@ -397,7 +398,24 @@
   });
 
   window.addEventListener('storage', event => {
-    if (event.key === BUDGET_KEY || event.key === null) {
+    if (event.key === BUDGET_KEY) {
+      const previousLimits = budgets[renderedBudgetMonth];
+      try {
+        budgets = readBudgets();
+      } catch {
+        budgetError.textContent = budgetReadError;
+        budgetError.hidden = false;
+        return;
+      }
+      if (budgetError.textContent === budgetReadError) budgetError.hidden = true;
+      const currentLimits = budgets[renderedBudgetMonth];
+      for (const [name, { updateLimit }] of budgetStatistics) {
+        if (previousLimits?.[name] !== currentLimits?.[name]) updateLimit();
+      }
+      render();
+      return;
+    }
+    if (event.key === null) {
       window.location.reload();
       return;
     }
