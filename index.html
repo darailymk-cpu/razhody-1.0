@@ -82,13 +82,13 @@
           <div class="rounded-xl border border-outline-variant bg-surface-container px-4 py-[9px] text-label whitespace-nowrap text-primary [@media(max-width:640px)]:px-3 [@media(max-width:640px)]:py-[7px] [@media(max-width:640px)]:text-label-small" id="current-month"></div>
         </section>
 
-        <section class="relative flex min-h-[199px] flex-wrap items-center justify-between overflow-hidden rounded-xl bg-primary-container px-8 py-7 text-on-primary-container [@media(max-width:640px)]:min-h-[177px] [@media(max-width:640px)]:p-6" aria-labelledby="summary-heading">
-          <div class="min-w-0 [@media(max-width:640px)]:w-full">
+        <section class="relative flex min-h-[177px] min-w-0 flex-wrap items-center justify-between overflow-hidden rounded-xl bg-primary-container p-6 text-on-primary-container lg:min-h-[199px] lg:px-8" aria-labelledby="summary-heading">
+          <div class="min-w-0 grow basis-full lg:basis-0">
             <h2 id="summary-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Отчёт за месяц</h2>
-            <div class="my-2.5 text-display font-extrabold tracking-[-2px] [overflow-wrap:anywhere] [@media(max-width:640px)]:text-display-compact" id="monthly-total" aria-live="polite">0 ₸</div>
-            <p class="m-0 text-label-small" id="monthly-count">Пока без трат — хорошее начало</p>
+            <div class="my-2.5 text-display-compact font-extrabold tracking-[-2px] [overflow-wrap:anywhere] sm:text-display" id="monthly-total" aria-live="polite">0 ₸</div>
+            <p class="m-0 text-label" id="monthly-count">Пока без трат — хорошее начало</p>
           </div>
-          <div class="relative mr-[18px] h-[140px] w-[190px] [@media(max-width:640px)]:hidden" aria-hidden="true">
+          <div class="relative ml-4 hidden h-[140px] w-[190px] shrink-0 lg:block" aria-hidden="true">
             <span class="absolute top-[5px] left-[35px] size-[140px] rounded-full bg-surface-container"></span>
             <span class="absolute bottom-[15px] left-12 h-9 w-6 rotate-15 rounded-sm bg-primary/35"></span>
             <span class="absolute bottom-[15px] left-[85px] h-[61px] w-6 rotate-15 rounded-sm bg-primary/35"></span>
@@ -98,8 +98,8 @@
           <section class="mt-5 min-w-0 flex-none basis-full border-t border-outline-variant pt-5" aria-labelledby="top-categories-heading">
             <h3 id="top-categories-heading" class="m-0 mb-3 text-body-large">Больше всего потрачено</h3>
             <div aria-live="polite">
-              <p class="m-0 text-label [@media(max-width:640px)]:text-label-small" id="top-categories-empty">В этом месяце трат нет</p>
-              <dl class="m-0 grid-cols-3 gap-3 [&:not([hidden])]:grid" id="top-categories-list" hidden></dl>
+              <p class="m-0 text-label" id="top-categories-empty">В этом месяце трат нет</p>
+              <dl class="m-0 grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3 [&:not([hidden])]:grid" id="top-categories-list" hidden></dl>
             </div>
           </section>
           <section class="mt-5 min-w-0 flex-none basis-full border-t border-outline-variant pt-5" aria-labelledby="month-comparison-heading">
@@ -107,26 +107,26 @@
             <div aria-live="polite">
               <dl class="m-0">
                 <div class="min-w-0">
-                  <dt class="mb-1.5 text-label-small" id="previous-month"></dt>
-                  <dd class="m-0 text-body-amount font-extrabold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-body-large" id="previous-month-total">0 ₸</dd>
+                  <dt class="mb-1.5 text-label" id="previous-month"></dt>
+                  <dd class="m-0 text-body-large font-extrabold [overflow-wrap:anywhere] sm:text-body-amount" id="previous-month-total">0 ₸</dd>
                 </div>
               </dl>
-              <p class="m-0 mt-1.5 text-label [overflow-wrap:anywhere] [@media(max-width:640px)]:text-label-small" id="previous-month-empty" hidden>В прошлом месяце трат нет</p>
-              <p class="m-0 mt-1.5 text-label font-bold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-label-small" id="month-difference"></p>
+              <p class="m-0 mt-1.5 text-label [overflow-wrap:anywhere]" id="previous-month-empty" hidden>В прошлом месяце трат нет</p>
+              <p class="m-0 mt-1.5 text-label font-bold [overflow-wrap:anywhere]" id="month-difference"></p>
             </div>
           </section>
-          <dl class="m-0 mt-5 grid flex-none basis-full grid-cols-4 gap-4 border-t border-outline-variant pt-5 [@media(max-width:640px)]:grid-cols-2" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
+          <dl class="m-0 mt-5 grid min-w-0 flex-none basis-full grid-cols-2 gap-4 border-t border-outline-variant pt-5 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
           <div class="mt-5 min-w-0 flex-none basis-full">
             <button class="flex min-h-11 min-w-11 max-w-full cursor-pointer items-center rounded-sm border-0 bg-primary-container px-5 py-[13px] font-app text-label font-bold text-on-primary-container inset-ring inset-ring-primary motion-safe:transition-colors enabled:hover:bg-surface-container focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary" type="button" id="copy-report">Скопировать отчёт</button>
-            <p class="m-0 text-label [&:not(:empty)]:mt-2.5 [@media(max-width:640px)]:text-label-small" id="copy-report-status" role="status"></p>
+            <p class="m-0 text-label [&:not(:empty)]:mt-2.5" id="copy-report-status" role="status"></p>
             <div class="mt-2.5 min-w-0" id="manual-report-copy" hidden>
-              <label class="mb-[9px] block text-label-small font-bold text-on-primary-container" for="report-text">Текст отчёта</label>
+              <label class="mb-2 block text-label font-bold text-on-primary-container" for="report-text">Текст отчёта</label>
               <textarea class="block min-h-11 w-full min-w-11 resize-y rounded-sm border border-outline bg-surface-container-lowest px-3 py-2.5 font-app text-body-amount leading-normal font-medium text-on-surface [overflow-wrap:anywhere] focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="report-text" rows="9" readonly></textarea>
             </div>
           </div>
         </section>
 
-        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 md:mt-0 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="budget-heading">
+        <section class="mt-6 min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-6 shadow-level-1 sm:px-6 md:mt-0 lg:px-8" aria-labelledby="budget-heading">
           <div class="mb-[25px] flex items-center gap-2.5"><h2 id="budget-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Лимиты на месяц</h2></div>
           <p class="mx-0 -mt-2.5 mb-5 text-body text-on-surface-variant" id="budget-month"></p>
           <p class="m-0 mt-4 text-label text-error" id="budget-error" role="alert" hidden></p>

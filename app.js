@@ -130,11 +130,11 @@
       input.autocomplete = 'off';
       input.placeholder = 'Например, 15 000';
       label.htmlFor = input.id;
-      const actions = element('div', 'mt-3 flex flex-wrap gap-2');
-      const save = element('button', 'flex min-h-11 min-w-11 cursor-pointer items-center rounded-sm border-0 bg-primary px-5 py-[13px] font-app text-label font-bold text-on-primary motion-safe:transition-colors enabled:hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary', 'Сохранить');
+      const actions = element('div', 'mt-4 flex flex-wrap gap-2');
+      const save = element('button', 'flex min-h-11 min-w-11 max-w-full cursor-pointer items-center rounded-sm border-0 bg-primary px-4 py-2 font-app text-label font-bold text-on-primary motion-safe:transition-colors enabled:hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary', 'Сохранить');
       save.type = 'submit';
       save.setAttribute('aria-label', `Сохранить лимит: ${name}`);
-      const remove = element('button', 'flex min-h-11 min-w-11 cursor-pointer items-center rounded-sm border-0 bg-primary-container px-5 py-[13px] font-app text-label font-bold text-on-primary-container motion-safe:transition-colors enabled:hover:bg-surface-container focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:cursor-default disabled:bg-surface-container disabled:text-on-surface-variant', 'Убрать лимит');
+      const remove = element('button', 'flex min-h-11 min-w-11 max-w-full cursor-pointer items-center rounded-sm border-0 bg-primary-container px-4 py-2 font-app text-label font-bold text-on-primary-container motion-safe:transition-colors enabled:hover:bg-surface-container focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary disabled:cursor-default disabled:bg-surface-container disabled:text-on-surface-variant', 'Убрать лимит');
       remove.type = 'button';
       remove.setAttribute('aria-label', `Убрать лимит: ${name}`);
       const message = element('p', 'm-0 mt-4 text-label text-error');
@@ -202,8 +202,8 @@
     const groups = totals.map(([name, cents]) => {
       const group = element('div', 'min-w-0');
       group.append(
-        element('dt', 'mb-1.5 text-label-small', name),
-        element('dd', 'm-0 text-body-amount font-extrabold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-body-large', money.format(cents / 100))
+        element('dt', 'mb-2 text-label [overflow-wrap:anywhere]', name),
+        element('dd', 'm-0 text-body-large font-extrabold [overflow-wrap:anywhere] sm:text-body-amount', money.format(cents / 100))
       );
       return group;
     });
