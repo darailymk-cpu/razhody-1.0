@@ -64,7 +64,7 @@
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="mx-auto max-w-[1040px] px-10 min-[1400px]:max-w-[1080px] [@media(max-width:640px)]:px-5">
+    <div class="mx-auto max-w-[1040px] px-5 sm:px-6 lg:px-10 min-[1400px]:max-w-[1080px]">
       <header class="flex h-28 items-center justify-between border-b border-outline-variant [@media(max-width:640px)]:h-20">
         <a class="flex min-h-11 items-center text-title-brand font-extrabold tracking-[-1px] text-on-surface no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="./index.html" aria-label="Мои расходы — главная">
           <span class="mr-2.5 grid size-[35px] place-items-center rounded-md bg-primary-container text-title-icon text-on-primary-container" aria-hidden="true">↗</span>расходы<span class="text-primary">.</span>
@@ -72,8 +72,8 @@
         <span class="text-label text-on-surface-variant [@media(max-width:640px)]:hidden">Меньше суеты. Больше ясности.</span>
       </header>
 
-      <main>
-        <section class="mt-[47px] mb-[30px] flex items-center justify-between min-[1400px]:mt-[55px] [@media(max-width:640px)]:mt-[30px] [@media(max-width:640px)]:mb-6 [@media(max-width:640px)]:flex-col [@media(max-width:640px)]:items-start [@media(max-width:640px)]:gap-4">
+      <main class="md:grid md:grid-cols-2 md:items-start md:gap-x-6">
+        <section class="mt-[47px] mb-[30px] flex items-center justify-between md:col-span-full min-[1400px]:mt-[55px] [@media(max-width:640px)]:mt-[30px] [@media(max-width:640px)]:mb-6 [@media(max-width:640px)]:flex-col [@media(max-width:640px)]:items-start [@media(max-width:640px)]:gap-4">
           <div>
             <p class="m-0 mb-3 text-label-extra-small font-extrabold tracking-[2px] text-primary">ЛИЧНЫЕ ФИНАНСЫ</p>
             <h1 class="m-0 mb-3 text-headline font-extrabold tracking-[-1.5px] [@media(max-width:640px)]:text-headline-compact">Всё под контролем<span class="text-primary">.</span></h1>
@@ -126,14 +126,14 @@
           </div>
         </section>
 
-        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="budget-heading">
+        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 md:mt-0 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="budget-heading">
           <div class="mb-[25px] flex items-center gap-2.5"><h2 id="budget-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Лимиты на месяц</h2></div>
           <p class="mx-0 -mt-2.5 mb-5 text-body text-on-surface-variant" id="budget-month"></p>
           <p class="m-0 mt-4 text-label text-error" id="budget-error" role="alert" hidden></p>
-          <div class="grid grid-cols-2 gap-4 [@media(max-width:640px)]:grid-cols-1" id="budget-limits"></div>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2" id="budget-limits"></div>
         </section>
 
-        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="form-heading">
+        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 md:col-span-full [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="form-heading">
           <div class="mb-[25px] flex items-center gap-2.5"><span class="grid size-[25px] place-items-center rounded-sm bg-primary-container text-title-section-icon text-on-primary-container" aria-hidden="true">＋</span><h2 id="form-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Новая трата</h2></div>
           <form id="expense-form" novalidate>
             <div class="grid grid-cols-3 gap-[19px] [@media(max-width:640px)]:grid-cols-2 [@media(max-width:640px)]:gap-x-[13px] [@media(max-width:640px)]:gap-y-[17px]">
@@ -167,7 +167,7 @@
           </form>
         </section>
 
-        <section class="mt-[35px]" aria-labelledby="list-heading">
+        <section class="mt-[35px] md:col-span-full" aria-labelledby="list-heading">
           <div class="mb-[18px] flex items-center justify-between [@media(max-width:640px)]:gap-2.5">
             <div><h2 id="list-heading" class="m-0 flex items-center gap-[9px] text-title font-extrabold tracking-[-.4px]">История трат <span class="rounded-sm bg-surface-container px-[7px] py-[3px] text-label-extra-small font-bold tracking-normal text-on-surface-variant" id="expense-count">0</span></h2><p class="m-0 mt-1.5 text-label-small text-on-surface-variant">Все расходы в одном месте</p></div>
             <span class="text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:whitespace-nowrap"><span class="mr-[5px] text-title-compact" aria-hidden="true">↓</span> Сначала новые</span>
