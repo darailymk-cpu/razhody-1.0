@@ -42,6 +42,7 @@
         --text-title-section-icon: 21px;
         --text-title-empty-icon: 23px;
         --text-title-category-icon: 20px;
+        --text-title-action-icon: 19px;
         --text-body-large: 14px;
         --text-body-amount: 16px;
         --text-body: 13px;
@@ -115,8 +116,8 @@
             </div>
           </section>
           <dl class="m-0 mt-5 grid flex-none basis-full grid-cols-4 gap-4 border-t border-outline-variant pt-5 [@media(max-width:640px)]:grid-cols-2" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
-          <div class="report-copy mt-5 min-w-0 flex-none basis-full">
-            <button type="button" id="copy-report">Скопировать отчёт</button>
+          <div class="mt-5 min-w-0 flex-none basis-full">
+            <button class="flex min-h-11 min-w-11 max-w-full cursor-pointer items-center rounded-sm border-0 bg-primary-container px-5 py-[13px] font-app text-label font-bold text-on-primary-container inset-ring inset-ring-primary motion-safe:transition-colors enabled:hover:bg-surface-container focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary" type="button" id="copy-report">Скопировать отчёт</button>
             <p class="m-0 text-label [&:not(:empty)]:mt-2.5 [@media(max-width:640px)]:text-label-small" id="copy-report-status" role="status"></p>
             <div class="mt-2.5 min-w-0" id="manual-report-copy" hidden>
               <label class="mb-[9px] block text-label-small font-bold text-on-primary-container" for="report-text">Текст отчёта</label>
@@ -158,7 +159,10 @@
                 <input class="h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="comment" name="comment" type="text" maxlength="200" placeholder="Например, кофе по дороге на работу" />
               </div>
             </div>
-            <div class="form-footer mt-[23px] flex items-center justify-between gap-4 [@media(max-width:640px)]:mt-5 [@media(max-width:640px)]:flex-col-reverse [@media(max-width:640px)]:items-stretch"><p class="m-0 text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:text-center"><span class="mr-[5px] text-title-compact" aria-hidden="true">◈</span> Данные сохраняются в этом браузере</p><button type="submit"><span aria-hidden="true">＋</span> Добавить трату</button></div>
+            <div class="mt-[23px] flex items-center justify-between gap-4 [@media(max-width:640px)]:mt-5 [@media(max-width:640px)]:flex-col-reverse [@media(max-width:640px)]:items-stretch">
+              <p class="m-0 text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:text-center"><span class="mr-[5px] text-title-compact" aria-hidden="true">◈</span> Данные сохраняются в этом браузере</p>
+              <button class="flex min-h-11 min-w-11 cursor-pointer items-center gap-[9px] rounded-sm border-0 bg-primary px-5 py-[13px] font-app text-label font-bold text-on-primary motion-safe:transition-colors enabled:hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary [@media(max-width:640px)]:min-h-[46px] [@media(max-width:640px)]:justify-center" type="submit"><span class="text-title-action-icon leading-4" aria-hidden="true">＋</span> Добавить трату</button>
+            </div>
             <p class="m-0 mt-4 text-label text-error" id="form-error" role="alert" hidden></p>
           </form>
         </section>
