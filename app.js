@@ -5,10 +5,10 @@
   const EXPENSE_KEY_PREFIX = 'rashody.expense.v1.';
   const BUDGET_KEY = 'rashody.budgets.v1';
   const categories = {
-    'Еда': { icon: '♧', className: 'food' },
-    'Транспорт': { icon: '↗', className: 'transport' },
-    'Дом': { icon: '⌂', className: 'home' },
-    'Другое': { icon: '◇', className: 'other' },
+    'Еда': { icon: '♧' },
+    'Транспорт': { icon: '↗' },
+    'Дом': { icon: '⌂' },
+    'Другое': { icon: '◇' },
   };
   const form = document.getElementById('expense-form');
   const amountInput = document.getElementById('amount');
@@ -109,16 +109,16 @@
     budgetStatistics.clear();
     document.getElementById('budget-month').textContent = monthLabel.format(new Date(`${month}-01T12:00:00`));
     Object.keys(categories).forEach((name, index) => {
-      const limitForm = element('form', 'limit-form');
+      const limitForm = element('form', 'limit-form min-w-0 rounded-md border border-outline-variant bg-surface p-4');
       limitForm.noValidate = true;
-      const heading = element('h3', '', name);
-      const current = element('p', 'limit-current');
+      const heading = element('h3', 'm-0 mb-2 text-title-compact', name);
+      const current = element('p', 'm-0 mb-4 text-body-large [overflow-wrap:anywhere]');
       current.setAttribute('aria-live', 'polite');
-      const statistics = element('div', 'limit-statistics');
+      const statistics = element('div', 'mb-4 text-body-large [overflow-wrap:anywhere]');
       statistics.setAttribute('aria-live', 'polite');
-      const spent = element('p');
-      const remaining = element('p');
-      const warning = element('p', 'limit-warning');
+      const spent = element('p', 'm-0 mb-2');
+      const remaining = element('p', 'm-0 mb-2');
+      const warning = element('p', 'm-0 mb-2 font-bold text-error');
       warning.hidden = true;
       statistics.append(spent, remaining, warning);
       budgetStatistics.set(name, { spent, remaining, warning });
@@ -200,8 +200,11 @@
 
   function renderCategoryTotals(list, totals) {
     const groups = totals.map(([name, cents]) => {
-      const group = element('div', 'category-total');
-      group.append(element('dt', '', name), element('dd', '', money.format(cents / 100)));
+      const group = element('div', 'min-w-0');
+      group.append(
+        element('dt', 'mb-1.5 text-label-small', name),
+        element('dd', 'm-0 text-body-amount font-extrabold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-body-large', money.format(cents / 100))
+      );
       return group;
     });
     list.replaceChildren(...groups);
@@ -299,10 +302,14 @@
     const list = document.getElementById('expense-list');
     list.replaceChildren();
     if (!expenses.length) {
-      const empty = element('div', 'empty-state');
-      const icon = element('div', 'empty-icon', '≡');
+      const empty = element('div', 'px-5 pt-[34px] pb-[37px] text-center');
+      const icon = element('div', 'mx-auto mb-3.5 grid size-[45px] place-items-center rounded-lg bg-surface-container text-title-empty-icon text-on-surface-variant', '≡');
       icon.setAttribute('aria-hidden', 'true');
-      empty.append(icon, element('h3', '', 'Здесь начнётся ваша история'), element('p', '', 'Добавьте первую трату — и она появится здесь.'));
+      empty.append(
+        icon,
+        element('h3', 'm-0 mb-[7px] text-body', 'Здесь начнётся ваша история'),
+        element('p', 'm-0 text-label-small leading-[1.7] text-on-surface-variant', 'Добавьте первую трату — и она появится здесь.')
+      );
       list.append(empty);
       return;
     }
@@ -310,16 +317,16 @@
     const fragment = document.createDocumentFragment();
     for (const item of sorted) {
       const category = categories[item.category];
-      const row = element('article', 'expense-row');
-      const icon = element('span', `category-icon ${category.className}`, category.icon);
+      const row = element('article', 'flex items-center gap-3.5 border-outline-variant px-6 py-[19px] not-first:border-t [@media(max-width:640px)]:gap-2.5 [@media(max-width:640px)]:px-[15px] [@media(max-width:640px)]:py-[17px]');
+      const icon = element('span', 'grid size-10 shrink-0 place-items-center rounded-md bg-primary-container text-title-category-icon text-on-primary-container', category.icon);
       icon.setAttribute('aria-hidden', 'true');
-      const details = element('div', 'expense-details');
-      details.append(element('h3', 'expense-title', item.category));
-      if (item.comment) details.append(element('p', 'expense-comment', item.comment));
-      const amount = element('div', 'expense-amount');
-      const date = element('time', '', new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${item.date}T12:00:00`)));
+      const details = element('div', 'min-w-0 flex-1');
+      details.append(element('h3', 'm-0 text-label font-[750]', item.category));
+      if (item.comment) details.append(element('p', 'm-0 mt-1 text-label-small text-on-surface-variant [overflow-wrap:anywhere]', item.comment));
+      const amount = element('div', 'shrink-0 text-right');
+      const date = element('time', 'mt-[5px] block text-label-extra-small text-on-surface-variant', new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${item.date}T12:00:00`)));
       date.dateTime = item.date;
-      amount.append(element('strong', '', money.format(item.cents / 100)), date);
+      amount.append(element('strong', 'text-body-large font-extrabold [@media(max-width:640px)]:text-body', money.format(item.cents / 100)), date);
       row.append(icon, details, amount);
       fragment.append(row);
     }

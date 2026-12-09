@@ -28,13 +28,22 @@
         --font-app: Arial, sans-serif;
         --text-display: 46px;
         --text-display--line-height: 1.25;
+        --text-display-compact: 38px;
+        --text-display-compact--line-height: 1.25;
+        --text-display-art: 100px;
         --text-headline: 36px;
         --text-headline--line-height: 1.25;
         --text-headline-compact: 29px;
         --text-headline-compact--line-height: 1.25;
         --text-title: 17px;
+        --text-title-compact: 15px;
         --text-title-brand: 25px;
         --text-title-icon: 27px;
+        --text-title-section-icon: 21px;
+        --text-title-empty-icon: 23px;
+        --text-title-category-icon: 20px;
+        --text-body-large: 14px;
+        --text-body-amount: 16px;
         --text-body: 13px;
         --text-body-compact: 12px;
         --text-label: 12px;
@@ -72,33 +81,43 @@
           <div class="rounded-xl border border-outline-variant bg-surface-container px-4 py-[9px] text-label whitespace-nowrap text-primary [@media(max-width:640px)]:px-3 [@media(max-width:640px)]:py-[7px] [@media(max-width:640px)]:text-label-small" id="current-month"></div>
         </section>
 
-        <section class="summary" aria-labelledby="summary-heading">
-          <div><h2 id="summary-heading">Отчёт за месяц</h2><div class="total" id="monthly-total" aria-live="polite">0 ₸</div><p class="summary-caption" id="monthly-count">Пока без трат — хорошее начало</p></div>
-          <div class="summary-art" aria-hidden="true"><span class="art-circle"></span><span class="art-line line-one"></span><span class="art-line line-two"></span><span class="art-line line-three"></span><span class="art-arrow">↗</span></div>
-          <section class="top-categories" aria-labelledby="top-categories-heading">
-            <h3 id="top-categories-heading">Больше всего потрачено</h3>
+        <section class="relative flex min-h-[199px] flex-wrap items-center justify-between overflow-hidden rounded-xl bg-primary-container px-8 py-7 text-on-primary-container [@media(max-width:640px)]:min-h-[177px] [@media(max-width:640px)]:p-6" aria-labelledby="summary-heading">
+          <div class="min-w-0 [@media(max-width:640px)]:w-full">
+            <h2 id="summary-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Отчёт за месяц</h2>
+            <div class="my-2.5 text-display font-extrabold tracking-[-2px] [overflow-wrap:anywhere] [@media(max-width:640px)]:text-display-compact" id="monthly-total" aria-live="polite">0 ₸</div>
+            <p class="m-0 text-label-small" id="monthly-count">Пока без трат — хорошее начало</p>
+          </div>
+          <div class="relative mr-[18px] h-[140px] w-[190px] [@media(max-width:640px)]:hidden" aria-hidden="true">
+            <span class="absolute top-[5px] left-[35px] size-[140px] rounded-full bg-surface-container"></span>
+            <span class="absolute bottom-[15px] left-12 h-9 w-6 rotate-15 rounded-sm bg-primary/35"></span>
+            <span class="absolute bottom-[15px] left-[85px] h-[61px] w-6 rotate-15 rounded-sm bg-primary/35"></span>
+            <span class="absolute bottom-[15px] left-[122px] h-[91px] w-6 rotate-15 rounded-sm bg-primary/35"></span>
+            <span class="absolute -top-[18px] left-[43px] -rotate-10 text-display-art text-primary">↗</span>
+          </div>
+          <section class="mt-5 min-w-0 flex-none basis-full border-t border-outline-variant pt-5" aria-labelledby="top-categories-heading">
+            <h3 id="top-categories-heading" class="m-0 mb-3 text-body-large">Больше всего потрачено</h3>
             <div aria-live="polite">
-              <p id="top-categories-empty">В этом месяце трат нет</p>
-              <dl class="top-categories-list" id="top-categories-list" hidden></dl>
+              <p class="m-0 text-label [@media(max-width:640px)]:text-label-small" id="top-categories-empty">В этом месяце трат нет</p>
+              <dl class="m-0 grid-cols-3 gap-3 [&:not([hidden])]:grid" id="top-categories-list" hidden></dl>
             </div>
           </section>
-          <section class="month-comparison" aria-labelledby="month-comparison-heading">
-            <h3 id="month-comparison-heading">Сравнение с прошлым месяцем</h3>
+          <section class="mt-5 min-w-0 flex-none basis-full border-t border-outline-variant pt-5" aria-labelledby="month-comparison-heading">
+            <h3 id="month-comparison-heading" class="m-0 mb-3 text-body-large">Сравнение с прошлым месяцем</h3>
             <div aria-live="polite">
-              <dl class="previous-month-total">
-                <div class="category-total">
-                  <dt id="previous-month"></dt>
-                  <dd id="previous-month-total">0 ₸</dd>
+              <dl class="m-0">
+                <div class="min-w-0">
+                  <dt class="mb-1.5 text-label-small" id="previous-month"></dt>
+                  <dd class="m-0 text-body-amount font-extrabold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-body-large" id="previous-month-total">0 ₸</dd>
                 </div>
               </dl>
-              <p id="previous-month-empty" hidden>В прошлом месяце трат нет</p>
-              <p class="month-difference" id="month-difference"></p>
+              <p class="m-0 mt-1.5 text-label [overflow-wrap:anywhere] [@media(max-width:640px)]:text-label-small" id="previous-month-empty" hidden>В прошлом месяце трат нет</p>
+              <p class="m-0 mt-1.5 text-label font-bold [overflow-wrap:anywhere] [@media(max-width:640px)]:text-label-small" id="month-difference"></p>
             </div>
           </section>
-          <dl class="category-totals" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
-          <div class="report-copy">
+          <dl class="m-0 mt-5 grid flex-none basis-full grid-cols-4 gap-4 border-t border-outline-variant pt-5 [@media(max-width:640px)]:grid-cols-2" id="category-totals" aria-label="Расходы по категориям за текущий месяц" aria-live="polite"></dl>
+          <div class="report-copy mt-5 min-w-0 flex-none basis-full">
             <button type="button" id="copy-report">Скопировать отчёт</button>
-            <p id="copy-report-status" role="status"></p>
+            <p class="m-0 text-label [&:not(:empty)]:mt-2.5 [@media(max-width:640px)]:text-label-small" id="copy-report-status" role="status"></p>
             <div class="field" id="manual-report-copy" hidden>
               <label for="report-text">Текст отчёта</label>
               <textarea id="report-text" rows="9" readonly></textarea>
@@ -106,15 +125,15 @@
           </div>
         </section>
 
-        <section class="card form-card" aria-labelledby="budget-heading">
-          <div class="section-heading"><h2 id="budget-heading">Лимиты на месяц</h2></div>
-          <p class="budget-month" id="budget-month"></p>
+        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="budget-heading">
+          <div class="mb-[25px] flex items-center gap-2.5"><h2 id="budget-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Лимиты на месяц</h2></div>
+          <p class="mx-0 -mt-2.5 mb-5 text-body text-on-surface-variant" id="budget-month"></p>
           <p class="form-error" id="budget-error" role="alert" hidden></p>
-          <div class="budget-limits" id="budget-limits"></div>
+          <div class="grid grid-cols-2 gap-4 [@media(max-width:640px)]:grid-cols-1" id="budget-limits"></div>
         </section>
 
-        <section class="card form-card" aria-labelledby="form-heading">
-          <div class="section-heading"><span class="section-icon" aria-hidden="true">＋</span><h2 id="form-heading">Новая трата</h2></div>
+        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="form-heading">
+          <div class="mb-[25px] flex items-center gap-2.5"><span class="grid size-[25px] place-items-center rounded-sm bg-primary-container text-title-section-icon text-on-primary-container" aria-hidden="true">＋</span><h2 id="form-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Новая трата</h2></div>
           <form id="expense-form" novalidate>
             <div class="form-grid">
               <div class="field"><label for="amount">Сумма <span class="required">*</span></label><div class="amount-input"><input id="amount" name="amount" type="text" inputmode="numeric" placeholder="0" maxlength="16" required autocomplete="off" aria-describedby="form-error" /><span>₸</span></div></div>
@@ -127,10 +146,13 @@
           </form>
         </section>
 
-        <section class="expenses-section" aria-labelledby="list-heading">
-          <div class="list-heading"><div><h2 id="list-heading">История трат <span id="expense-count">0</span></h2><p>Все расходы в одном месте</p></div><span class="sort-label"><span aria-hidden="true">↓</span> Сначала новые</span></div>
-          <div class="card expense-list" id="expense-list"></div>
-          <p class="status" id="status" role="status" aria-live="polite"></p>
+        <section class="mt-[35px]" aria-labelledby="list-heading">
+          <div class="mb-[18px] flex items-center justify-between [@media(max-width:640px)]:gap-2.5">
+            <div><h2 id="list-heading" class="m-0 flex items-center gap-[9px] text-title font-extrabold tracking-[-.4px]">История трат <span class="rounded-sm bg-surface-container px-[7px] py-[3px] text-label-extra-small font-bold tracking-normal text-on-surface-variant" id="expense-count">0</span></h2><p class="m-0 mt-1.5 text-label-small text-on-surface-variant">Все расходы в одном месте</p></div>
+            <span class="text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:whitespace-nowrap"><span class="mr-[5px] text-title-compact" aria-hidden="true">↓</span> Сначала новые</span>
+          </div>
+          <div class="rounded-lg border border-outline-variant bg-surface-container-lowest shadow-level-1" id="expense-list"></div>
+          <p class="mx-1 mt-2.5 mb-0 min-h-4 text-label-small text-on-surface-variant" id="status" role="status" aria-live="polite"></p>
         </section>
       </main>
       <footer class="pt-6 pb-8 text-center text-label-extra-small text-on-surface-variant">Небольшая привычка — большая ясность.</footer>
