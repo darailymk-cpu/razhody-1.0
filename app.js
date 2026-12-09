@@ -109,7 +109,7 @@
     budgetStatistics.clear();
     document.getElementById('budget-month').textContent = monthLabel.format(new Date(`${month}-01T12:00:00`));
     Object.keys(categories).forEach((name, index) => {
-      const limitForm = element('form', 'limit-form min-w-0 rounded-md border border-outline-variant bg-surface p-4');
+      const limitForm = element('form', 'min-w-0 rounded-md border border-outline-variant bg-surface p-4');
       limitForm.noValidate = true;
       const heading = element('h3', 'm-0 mb-2 text-title-compact', name);
       const current = element('p', 'm-0 mb-4 text-body-large [overflow-wrap:anywhere]');
@@ -122,8 +122,8 @@
       warning.hidden = true;
       statistics.append(spent, remaining, warning);
       budgetStatistics.set(name, { spent, remaining, warning });
-      const label = element('label', '', 'Лимит, ₸');
-      const input = element('input');
+      const label = element('label', 'mb-2 block text-label text-on-surface-variant', 'Лимит, ₸');
+      const input = element('input', 'h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary');
       input.id = `limit-${index}`;
       input.type = 'text';
       input.inputMode = 'numeric';
@@ -137,7 +137,7 @@
       const remove = element('button', 'secondary-button', 'Убрать лимит');
       remove.type = 'button';
       remove.setAttribute('aria-label', `Убрать лимит: ${name}`);
-      const message = element('p', 'form-error');
+      const message = element('p', 'm-0 mt-4 text-label text-error');
       message.id = `limit-error-${index}`;
       message.setAttribute('role', 'alert');
       message.hidden = true;
