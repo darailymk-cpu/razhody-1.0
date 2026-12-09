@@ -133,47 +133,47 @@
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2" id="budget-limits"></div>
         </section>
 
-        <section class="mt-6 rounded-lg border border-outline-variant bg-surface-container-lowest px-[30px] pt-[27px] pb-6 shadow-level-1 md:col-span-full [@media(max-width:640px)]:px-5 [@media(max-width:640px)]:py-[22px]" aria-labelledby="form-heading">
+        <section class="mt-6 min-w-0 rounded-lg border border-outline-variant bg-surface-container-lowest px-4 py-6 shadow-level-1 sm:px-6 md:col-span-full lg:px-8" aria-labelledby="form-heading">
           <div class="mb-[25px] flex items-center gap-2.5"><span class="grid size-[25px] place-items-center rounded-sm bg-primary-container text-title-section-icon text-on-primary-container" aria-hidden="true">＋</span><h2 id="form-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Новая трата</h2></div>
           <form id="expense-form" novalidate>
-            <div class="grid grid-cols-3 gap-[19px] [@media(max-width:640px)]:grid-cols-2 [@media(max-width:640px)]:gap-x-[13px] [@media(max-width:640px)]:gap-y-[17px]">
-              <div class="min-w-0 [@media(max-width:640px)]:col-span-full">
-                <label class="mb-[9px] block text-label-small font-bold text-on-surface-variant" for="amount">Сумма <span class="text-primary">*</span></label>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="min-w-0">
+                <label class="mb-2 block text-label font-bold text-on-surface-variant" for="amount">Сумма <span class="text-primary">*</span></label>
                 <div class="relative">
                   <input class="h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest pr-[34px] pl-[13px] font-app text-body font-medium text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="amount" name="amount" type="text" inputmode="numeric" placeholder="0" maxlength="16" required autocomplete="off" aria-describedby="form-error" />
                   <span class="absolute top-3 right-[14px] text-body-large text-on-surface-variant">₸</span>
                 </div>
               </div>
               <div class="min-w-0">
-                <label class="mb-[9px] block text-label-small font-bold text-on-surface-variant" for="category">Категория <span class="text-primary">*</span></label>
+                <label class="mb-2 block text-label font-bold text-on-surface-variant" for="category">Категория <span class="text-primary">*</span></label>
                 <select class="h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="category" name="category" required>
                   <option value="Еда">Еда</option><option value="Транспорт">Транспорт</option><option value="Дом">Дом</option><option value="Другое">Другое</option>
                 </select>
               </div>
               <div class="min-w-0">
-                <label class="mb-[9px] block text-label-small font-bold text-on-surface-variant" for="date">Дата <span class="text-primary">*</span></label>
+                <label class="mb-2 block text-label font-bold text-on-surface-variant" for="date">Дата <span class="text-primary">*</span></label>
                 <input class="h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="date" name="date" type="date" required />
               </div>
               <div class="col-span-full min-w-0">
-                <label class="mb-[9px] block text-label-small font-bold text-on-surface-variant" for="comment">Комментарий <span class="ml-1.5 text-label-extra-small font-normal">необязательно</span></label>
+                <label class="mb-2 block text-label font-bold text-on-surface-variant" for="comment">Комментарий <span class="ml-1.5 font-normal">необязательно</span></label>
                 <input class="h-[45px] w-full min-w-11 rounded-sm border border-outline bg-surface-container-lowest px-[13px] font-app text-body font-medium text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-2 focus:outline-offset-1 focus:outline-primary" id="comment" name="comment" type="text" maxlength="200" placeholder="Например, кофе по дороге на работу" />
               </div>
             </div>
-            <div class="mt-[23px] flex items-center justify-between gap-4 [@media(max-width:640px)]:mt-5 [@media(max-width:640px)]:flex-col-reverse [@media(max-width:640px)]:items-stretch">
-              <p class="m-0 text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:text-center"><span class="mr-[5px] text-title-compact" aria-hidden="true">◈</span> Данные сохраняются в этом браузере</p>
-              <button class="flex min-h-11 min-w-11 cursor-pointer items-center gap-[9px] rounded-sm border-0 bg-primary px-5 py-[13px] font-app text-label font-bold text-on-primary motion-safe:transition-colors enabled:hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary [@media(max-width:640px)]:min-h-[46px] [@media(max-width:640px)]:justify-center" type="submit"><span class="text-title-action-icon leading-4" aria-hidden="true">＋</span> Добавить трату</button>
+            <div class="mt-6 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p class="m-0 text-center text-label text-on-surface-variant sm:text-left"><span class="mr-[5px] text-title-compact" aria-hidden="true">◈</span> Данные сохраняются в этом браузере</p>
+              <button class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-[9px] rounded-sm border-0 bg-primary px-5 py-[13px] font-app text-label font-bold text-on-primary motion-safe:transition-colors enabled:hover:bg-primary-hover focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-primary" type="submit"><span class="text-title-action-icon leading-4" aria-hidden="true">＋</span> Добавить трату</button>
             </div>
             <p class="m-0 mt-4 text-label text-error" id="form-error" role="alert" hidden></p>
           </form>
         </section>
 
-        <section class="mt-[35px] md:col-span-full" aria-labelledby="list-heading">
-          <div class="mb-[18px] flex items-center justify-between [@media(max-width:640px)]:gap-2.5">
-            <div><h2 id="list-heading" class="m-0 flex items-center gap-[9px] text-title font-extrabold tracking-[-.4px]">История трат <span class="rounded-sm bg-surface-container px-[7px] py-[3px] text-label-extra-small font-bold tracking-normal text-on-surface-variant" id="expense-count">0</span></h2><p class="m-0 mt-1.5 text-label-small text-on-surface-variant">Все расходы в одном месте</p></div>
-            <span class="text-label-extra-small text-on-surface-variant [@media(max-width:640px)]:whitespace-nowrap"><span class="mr-[5px] text-title-compact" aria-hidden="true">↓</span> Сначала новые</span>
+        <section class="mt-[35px] min-w-0 md:col-span-full" aria-labelledby="list-heading">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div><h2 id="list-heading" class="m-0 flex items-center gap-[9px] text-title font-extrabold tracking-[-.4px]">История трат <span class="rounded-sm bg-surface-container px-[7px] py-[3px] text-label font-bold tracking-normal text-on-surface-variant" id="expense-count">0</span></h2><p class="m-0 mt-1.5 text-label text-on-surface-variant">Все расходы в одном месте</p></div>
+            <span class="text-label text-on-surface-variant"><span class="mr-[5px] text-title-compact" aria-hidden="true">↓</span> Сначала новые</span>
           </div>
           <div class="rounded-lg border border-outline-variant bg-surface-container-lowest shadow-level-1" id="expense-list"></div>
-          <p class="mx-1 mt-2.5 mb-0 min-h-4 text-label-small text-on-surface-variant" id="status" role="status" aria-live="polite"></p>
+          <p class="mx-1 mt-2.5 mb-0 min-h-4 text-label text-on-surface-variant" id="status" role="status" aria-live="polite"></p>
         </section>
       </main>
       <footer class="pt-6 pb-8 text-center text-label-extra-small text-on-surface-variant">Небольшая привычка — большая ясность.</footer>

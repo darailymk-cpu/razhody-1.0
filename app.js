@@ -308,7 +308,7 @@
       empty.append(
         icon,
         element('h3', 'm-0 mb-[7px] text-body', 'Здесь начнётся ваша история'),
-        element('p', 'm-0 text-label-small leading-[1.7] text-on-surface-variant', 'Добавьте первую трату — и она появится здесь.')
+        element('p', 'm-0 text-label leading-[1.7] text-on-surface-variant', 'Добавьте первую трату — и она появится здесь.')
       );
       list.append(empty);
       return;
@@ -317,16 +317,16 @@
     const fragment = document.createDocumentFragment();
     for (const item of sorted) {
       const category = categories[item.category];
-      const row = element('article', 'flex items-center gap-3.5 border-outline-variant px-6 py-[19px] not-first:border-t [@media(max-width:640px)]:gap-2.5 [@media(max-width:640px)]:px-[15px] [@media(max-width:640px)]:py-[17px]');
-      const icon = element('span', 'grid size-10 shrink-0 place-items-center rounded-md bg-primary-container text-title-category-icon text-on-primary-container', category.icon);
+      const row = element('article', 'grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2 border-outline-variant p-4 not-first:border-t sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,auto)] sm:items-center sm:px-6');
+      const icon = element('span', 'row-span-2 grid size-10 place-items-center rounded-md bg-primary-container text-title-category-icon text-on-primary-container sm:row-span-1', category.icon);
       icon.setAttribute('aria-hidden', 'true');
-      const details = element('div', 'min-w-0 flex-1');
+      const details = element('div', 'min-w-0 [overflow-wrap:anywhere]');
       details.append(element('h3', 'm-0 text-label font-[750]', item.category));
-      if (item.comment) details.append(element('p', 'm-0 mt-1 text-label-small text-on-surface-variant [overflow-wrap:anywhere]', item.comment));
-      const amount = element('div', 'shrink-0 text-right');
-      const date = element('time', 'mt-[5px] block text-label-extra-small text-on-surface-variant', new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${item.date}T12:00:00`)));
+      if (item.comment) details.append(element('p', 'm-0 mt-1 text-label text-on-surface-variant', item.comment));
+      const amount = element('div', 'col-start-2 min-w-0 [overflow-wrap:anywhere] sm:col-start-auto sm:text-right');
+      const date = element('time', 'mt-[5px] block text-label text-on-surface-variant', new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(`${item.date}T12:00:00`)));
       date.dateTime = item.date;
-      amount.append(element('strong', 'text-body-large font-extrabold [@media(max-width:640px)]:text-body', money.format(item.cents / 100)), date);
+      amount.append(element('strong', 'text-body font-extrabold sm:text-body-large', money.format(item.cents / 100)), date);
       row.append(icon, details, amount);
       fragment.append(row);
     }
