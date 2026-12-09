@@ -1,9 +1,8 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="bg-surface font-app font-medium text-on-surface [color-scheme:light] [font-synthesis:none]">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f6f2" />
     <title>Мои расходы</title>
     <link rel="stylesheet" href="styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -11,21 +10,66 @@
       @layer theme, base, components, utilities;
       @import "tailwindcss/theme.css" layer(theme);
       @import "tailwindcss/utilities.css" layer(utilities);
-      @theme { }
+      @theme {
+        --color-primary: #7c203a;
+        --color-on-primary: #ffffff;
+        --color-primary-hover: #65182f;
+        --color-primary-container: #ffd9e1;
+        --color-on-primary-container: #390719;
+        --color-surface: #fff8f8;
+        --color-surface-container: #f5e8ec;
+        --color-surface-container-lowest: #ffffff;
+        --color-on-surface: #24191c;
+        --color-on-surface-variant: #5a464c;
+        --color-outline: #836a72;
+        --color-outline-variant: #d8c2c8;
+        --color-error: #a42932;
+
+        --font-app: Arial, sans-serif;
+        --text-display: 46px;
+        --text-display--line-height: 1.25;
+        --text-headline: 36px;
+        --text-headline--line-height: 1.25;
+        --text-headline-compact: 29px;
+        --text-headline-compact--line-height: 1.25;
+        --text-title: 17px;
+        --text-title-brand: 25px;
+        --text-title-icon: 27px;
+        --text-body: 13px;
+        --text-body-compact: 12px;
+        --text-label: 12px;
+        --text-label-small: 11px;
+        --text-label-extra-small: 10px;
+
+        --radius-xs: 4px;
+        --radius-sm: 8px;
+        --radius-md: 12px;
+        --radius-lg: 16px;
+        --radius-xl: 28px;
+        --shadow-level-1: 0 1px 2px rgb(36 25 28 / 0.16), 0 1px 3px rgb(36 25 28 / 0.08);
+        --shadow-level-2: 0 1px 2px rgb(36 25 28 / 0.16), 0 2px 6px rgb(36 25 28 / 0.12);
+        --shadow-level-3: 0 2px 4px rgb(36 25 28 / 0.16), 0 4px 8px rgb(36 25 28 / 0.12);
+      }
     </style>
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="page">
-      <header class="header">
-        <a class="brand" href="./index.html" aria-label="Мои расходы — главная"><span class="brand-icon" aria-hidden="true">↗</span>расходы<span class="brand-dot">.</span></a>
-        <span class="header-note">Меньше суеты. Больше ясности.</span>
+    <div class="mx-auto max-w-[1040px] px-10 min-[1400px]:max-w-[1080px] [@media(max-width:640px)]:px-5">
+      <header class="flex h-28 items-center justify-between border-b border-outline-variant [@media(max-width:640px)]:h-20">
+        <a class="flex min-h-11 items-center text-title-brand font-extrabold tracking-[-1px] text-on-surface no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary" href="./index.html" aria-label="Мои расходы — главная">
+          <span class="mr-2.5 grid size-[35px] place-items-center rounded-md bg-primary-container text-title-icon text-on-primary-container" aria-hidden="true">↗</span>расходы<span class="text-primary">.</span>
+        </a>
+        <span class="text-label text-on-surface-variant [@media(max-width:640px)]:hidden">Меньше суеты. Больше ясности.</span>
       </header>
 
       <main>
-        <section class="intro">
-          <div><p class="eyebrow">ЛИЧНЫЕ ФИНАНСЫ</p><h1>Всё под контролем<span>.</span></h1><p class="subtitle">Записывайте повседневные траты и замечайте главное.</p></div>
-          <div class="month-badge" id="current-month"></div>
+        <section class="mt-[47px] mb-[30px] flex items-center justify-between min-[1400px]:mt-[55px] [@media(max-width:640px)]:mt-[30px] [@media(max-width:640px)]:mb-6 [@media(max-width:640px)]:flex-col [@media(max-width:640px)]:items-start [@media(max-width:640px)]:gap-4">
+          <div>
+            <p class="m-0 mb-3 text-label-extra-small font-extrabold tracking-[2px] text-primary">ЛИЧНЫЕ ФИНАНСЫ</p>
+            <h1 class="m-0 mb-3 text-headline font-extrabold tracking-[-1.5px] [@media(max-width:640px)]:text-headline-compact">Всё под контролем<span class="text-primary">.</span></h1>
+            <p class="m-0 text-body text-on-surface-variant [@media(max-width:640px)]:text-body-compact">Записывайте повседневные траты и замечайте главное.</p>
+          </div>
+          <div class="rounded-xl border border-outline-variant bg-surface-container px-4 py-[9px] text-label whitespace-nowrap text-primary [@media(max-width:640px)]:px-3 [@media(max-width:640px)]:py-[7px] [@media(max-width:640px)]:text-label-small" id="current-month"></div>
         </section>
 
         <section class="summary" aria-labelledby="summary-heading">
@@ -89,7 +133,7 @@
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </section>
       </main>
-      <footer>Небольшая привычка — большая ясность.</footer>
+      <footer class="pt-6 pb-8 text-center text-label-extra-small text-on-surface-variant">Небольшая привычка — большая ясность.</footer>
     </div>
   </body>
 </html>
