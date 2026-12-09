@@ -5,6 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Мои расходы</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Keep the report usable when the CDN is unavailable. */
+      @layer report-fallback {
+        [aria-labelledby="summary-heading"] {
+          display: grid;
+          gap: 16px;
+          min-width: 0;
+          padding: 16px;
+          overflow-wrap: anywhere;
+        }
+
+        [aria-labelledby="summary-heading"] > [aria-hidden="true"] {
+          display: none;
+        }
+
+        [aria-labelledby="summary-heading"] :is(h2, h3, dl, dd, p) {
+          margin: 0;
+        }
+
+        #monthly-total {
+          font-size: 2em;
+          font-weight: bold;
+        }
+
+        #category-totals,
+        #top-categories-list:not([hidden]) {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 8px;
+        }
+
+        #copy-report,
+        #report-text {
+          min-width: 44px;
+          min-height: 44px;
+          max-width: 100%;
+          font: inherit;
+        }
+
+        #report-text {
+          display: block;
+          width: 100%;
+          resize: vertical;
+        }
+      }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
       @layer theme, base, components, utilities;
@@ -80,7 +126,7 @@
           <div class="rounded-xl border border-outline-variant bg-surface-container px-4 py-[9px] text-label whitespace-nowrap text-primary [@media(max-width:640px)]:px-3 [@media(max-width:640px)]:py-[7px]" id="current-month"></div>
         </section>
 
-        <section class="relative flex min-h-[177px] min-w-0 flex-wrap items-center justify-between overflow-hidden rounded-xl bg-primary-container p-6 text-on-primary-container lg:min-h-[199px] lg:px-8" aria-labelledby="summary-heading">
+        <section class="relative flex min-h-[177px] min-w-0 flex-wrap items-center justify-between gap-0 overflow-hidden rounded-xl bg-primary-container p-6 text-on-primary-container lg:min-h-[199px] lg:px-8" aria-labelledby="summary-heading">
           <div class="min-w-0 grow basis-full lg:basis-0">
             <h2 id="summary-heading" class="m-0 text-title font-extrabold tracking-[-.4px]">Отчёт за месяц</h2>
             <div class="my-2.5 text-display-compact font-extrabold tracking-[-2px] [overflow-wrap:anywhere] sm:text-display" id="monthly-total" aria-live="polite">0 ₸</div>
